@@ -70,4 +70,12 @@ app.get('/', async (c) => {
     <p><strong>Total sales: $${totals.total}</strong></p>
   `))
 })
+
+app.post('/add', async (c) => {
+  const body = await c.req.parseBody()
+  await sql`INSERT INTO sales (sale_date, amount)
+            VALUES (${body.sale_date}, ${body.amount})
+            ON CONFLICT (sale_date) DO UPDATE SET amount = EXCLUDED.amount`
+  return c.redirect('/')
+})
 export default app
