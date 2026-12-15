@@ -47,6 +47,12 @@ app.get('/', async (c) => {
     <tr>
       <td>${r.sale_date}</td>
       <td>$${r.amount}</td>
+            <td>
+        <form method="post" action="/delete">
+          <input type="hidden" name="sale_date" value="${r.sale_date}" />
+          <button>delete</button>
+        </form>
+      </td>
     </tr>
   `).join('')
   return c.html(layout(`
