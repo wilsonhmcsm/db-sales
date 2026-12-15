@@ -41,6 +41,14 @@ const layout = (body) => `
 `
 
 app.get('/', async (c) => {
+  const rows = await sql`SELECT to_char(sale_date, 'YYYY-MM-DD') AS sale_date,
+                         amount FROM sales ORDER BY sale_date DESC`
+  const trs = rows.map(r => `
+    <tr>
+      <td>${r.sale_date}</td>
+      <td>$${r.amount}</td>
+    </tr>
+  `).join('')
   return c.html(layout(`
     <form method="post" action="/add">
       <input type="date" name="sale_date" required />
@@ -48,6 +56,10 @@ app.get('/', async (c) => {
              placeholder="amount" required />
       <button>add</button>
     </form>
+    <table>
+      <tr><th>date</th><th>amount</th><th></th></tr>
+      ${trs}
+    </table>
   `))
 })
 export default app
