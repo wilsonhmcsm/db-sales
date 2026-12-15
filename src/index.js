@@ -47,7 +47,7 @@ app.get('/', async (c) => {
     <tr>
       <td>${r.sale_date}</td>
       <td>$${r.amount}</td>
-            <td>
+      <td>
         <form method="post" action="/delete">
           <input type="hidden" name="sale_date" value="${r.sale_date}" />
           <button>delete</button>
@@ -55,6 +55,7 @@ app.get('/', async (c) => {
       </td>
     </tr>
   `).join('')
+  const [totals] = await sql`SELECT COALESCE(SUM(amount), 0)::numeric(12,2) AS total FROM sales`
   return c.html(layout(`
     <form method="post" action="/add">
       <input type="date" name="sale_date" required />
@@ -66,6 +67,7 @@ app.get('/', async (c) => {
       <tr><th>date</th><th>amount</th><th></th></tr>
       ${trs}
     </table>
+    <p><strong>Total sales: $${totals.total}</strong></p>
   `))
 })
 export default app
